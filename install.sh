@@ -15,7 +15,6 @@ die() { echo "error: $*" >&2; exit 1; }
 [ "$(id -u)" -eq 0 ] || die "run as root (sudo ./install.sh)"
 [ -d "$PORTAL_DIR" ] || die "ONLYOFFICE portal not found at $PORTAL_DIR"
 command -v nginx >/dev/null || die "nginx is required"
-command -v curl >/dev/null || die "curl is required"
 nginx -V 2>&1 | grep -q -- '--with-http_sub_module' || die "nginx is built without http_sub_module"
 [ -d /etc/nginx/includes ] || die "/etc/nginx/includes not found"
 
@@ -34,14 +33,22 @@ sed -i '1s/^\xEF\xBB\xBF//' "$NGINX_INCLUDE"
 nginx -t
 systemctl reload nginx
 
-echo "==> checking assets"
-for name in portal-mobile.css portal-mobile.js; do
-  code="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1/portal-mobile/$name" || true)"
-  case "$code" in
-    200|301|302) echo "    /portal-mobile/$name -> $code" ;;
-    *) echo "    warning: could not verify /portal-mobile/$name locally (HTTP ${code:-none}); check it in the browser" >&2 ;;
-  esac
-done
+[ -s "$WEB_DIR/portal-mobile.css" ] || die "portal-mobile.css was not installed"
+[ -s "$WEB_DIR/portal-mobile.js" ] || die "portal-mobile.js was not installed"
+
+# A local check is only meaningful when the caller knows the portal URL and
+# sends the right Host header.  Do not probe 127.0.0.1: on many installations
+# that lands on another default server and produces a misleading 404.
+if [ -n "${PORTAL_URL:-}" ]; then
+  command -v curl >/dev/null || die "curl is required when PORTAL_URL is set"
+  for name in portal-mobile.css portal-mobile.js; do
+    code="$(curl -sk -o /dev/null -w '%{http_code}' "${PORTAL_URL%/}/portal-mobile/$name" || true)"
+    case "$code" in
+      200) echo "    $name -> HTTP $code" ;;
+      *) die "asset ${PORTAL_URL%/}/portal-mobile/$name is not reachable (HTTP ${code:-none})" ;;
+    esac
+  done
+fi
 
 cat <<'EOF'
 
@@ -52,5 +59,7 @@ receive the same HTML, but the stylesheet's media query does not apply and
 the script does nothing.
 
 Reload the portal on the phone with Ctrl+F5 (or close the tab and reopen it).
+Verify the injection in the HTML of a portal page (or use PORTAL_URL=... when
+installing to run the optional asset check).
 Rollback: sudo ./uninstall.sh
 EOF
