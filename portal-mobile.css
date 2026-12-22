@@ -715,6 +715,44 @@
     max-width: calc(100vw - 20px);
   }
 
+  /* The desktop filter popup is anchored to the "+" button and has a fixed
+     358px-wide three-column list.  On a phone that offset pushes the last
+     column past the right edge.  Anchor it to the filter row, make it fluid
+     and keep the three groups visible as equal columns. */
+  #studioPageContent .files-filter .advansed-filter-list {
+    left: 0 !important;
+    right: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    box-sizing: border-box;
+  }
+
+  #studioPageContent .files-filter .advansed-filter-list > ul.filter-list {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    max-height: calc(100vh - 145px);
+    max-height: calc(100dvh - 145px);
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+  }
+
+  #studioPageContent .files-filter .advansed-filter-list ul.filter-list.multi-column > li.item-group-col {
+    width: 33.3333% !important;
+    float: left !important;
+    box-sizing: border-box;
+  }
+
+  #studioPageContent .files-filter .advansed-filter-list .item-group > .title {
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
   #filesMainContent {
     margin: 0 !important;
     padding: 0 !important;
