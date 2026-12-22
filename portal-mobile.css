@@ -1,0 +1,1543 @@
+/*
+ * Mobile adaptation layer for ONLYOFFICE Workspace.
+ *
+ * This sheet is injected only into pages based on the Workspace master page
+ * (the portal's manifest link is used as an injection anchor).  All rules are
+ * additionally limited to touch phones/tablets, so desktop layout is not
+ * affected.
+ */
+
+@media screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html.oom-mobile,
+  html.oom-mobile body {
+    max-width: 100%;
+  }
+
+  html.oom-mobile body {
+    overflow-x: clip;
+  }
+
+  #studioPageContent {
+    min-width: 0 !important;
+    width: auto !important;
+  }
+
+  #studioPageContent .mainPageLayout {
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  #studioPageContent.studio-container {
+    display: block !important;
+    height: auto !important;
+    min-height: 100%;
+  }
+
+  /* ------------------------------------------------------------ top bar */
+
+  #studioPageContent > header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .studio-top-panel.mainPageLayout {
+    display: flex;
+    align-items: center;
+    height: auto !important;
+    min-height: calc(48px + env(safe-area-inset-top, 0px));
+    padding:
+      env(safe-area-inset-top, 0px)
+      calc(6px + env(safe-area-inset-right, 0px))
+      0
+      calc(6px + env(safe-area-inset-left, 0px)) !important;
+    box-sizing: border-box;
+    overflow: visible !important;
+    z-index: 100 !important;
+  }
+
+  .studio-top-panel > ul {
+    display: flex !important;
+    align-items: center;
+    width: 100%;
+    height: 48px;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  .studio-top-panel > ul > li {
+    float: none !important;
+  }
+
+  .studio-top-panel > ul > li.clear {
+    display: none !important;
+  }
+
+  html.oom-mobile .studio-top-panel .display-none {
+    display: none !important;
+  }
+
+  /* Secondary top-bar items live in the product menu on the phone. */
+  .studio-top-panel .top-item-box.calendar,
+  .studio-top-panel .top-item-box.feed,
+  .studio-top-panel .top-item-box.mail,
+  .studio-top-panel .top-item-box.talk,
+  .studio-top-panel .top-item-box.settings,
+  .studio-top-panel .top-item-box.tariffs,
+  .studio-top-panel .top-item-box.gift {
+    display: none !important;
+  }
+
+  .studio-top-panel .studio-top-logo {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    height: 44px;
+    margin: 0 6px 0 0 !important;
+  }
+
+  .studio-top-panel .studio-top-logo .top-logo {
+    display: flex;
+    align-items: center;
+    height: 44px;
+  }
+
+  .studio-top-panel .studio-top-logo .top-logo img {
+    width: 80px !important;
+    height: auto !important;
+    max-height: 24px !important;
+    object-fit: contain;
+  }
+
+  .studio-top-panel .product-menu {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative;
+  }
+
+  .studio-top-panel .product-menu.with-subitem {
+    padding-right: 0 !important;
+  }
+
+  .studio-top-panel .product-menu.with-subitem::after {
+    display: none !important;
+  }
+
+  .studio-top-panel .product-menu .product-cur-link {
+    display: none !important;
+  }
+
+  .studio-top-panel .product-menu .active-icon-svg {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  .studio-top-panel .product-menu .active-icon {
+    float: none !important;
+    width: 21px !important;
+    height: 21px !important;
+    margin: 0 !important;
+  }
+
+  .studio-top-panel .staff-profile-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+    cursor: pointer;
+  }
+
+  .studio-top-panel .staff-profile-box::after {
+    display: none !important;
+  }
+
+  .studio-top-panel .staff-profile-box .userLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  .studio-top-panel .staff-profile-box .usr-prof {
+    display: none !important;
+  }
+
+  .oom-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(255, 255, 255, .32);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .13);
+    box-sizing: border-box;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .oom-avatar svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+
+  .studio-top-panel .top-item-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .studio-top-panel .top-item-box .inner-text {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .studio-top-panel .top-item-box .inner-text svg {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: 19px !important;
+    height: 19px !important;
+  }
+
+  .studio-top-panel .top-item-box .inner-text .inner-label {
+    top: 4px;
+    right: 4px;
+    bottom: auto;
+  }
+
+  .oom-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .oom-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .oom-menu-button svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+
+  .oom-menu-button:active {
+    background: rgba(255, 255, 255, .10);
+  }
+
+  /* The login page has no profile/search buttons: keep its snowflake/star
+     group on the right. */
+  html.oom-auth .studio-top-panel > ul > li#xin-top-toggle {
+    margin-left: auto !important;
+  }
+
+  /* ------------------------------------------------------- top-bar menus */
+
+  #studio_productListPopupPanel,
+  #studio_searchPopupPanel,
+  #studio_myStaffPopupPanel {
+    position: fixed !important;
+    left: calc(8px + env(safe-area-inset-left, 0px)) !important;
+    right: calc(8px + env(safe-area-inset-right, 0px)) !important;
+    width: auto !important;
+    max-width: none !important;
+    top: calc(48px + env(safe-area-inset-top, 0px)) !important;
+    max-height: calc(100dvh - 56px - env(safe-area-inset-top, 0px)) !important;
+    box-sizing: border-box;
+    overflow-y: auto !important;
+    z-index: 900 !important;
+  }
+
+  #studio_productListPopupPanel .wrapper {
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  #studio_productListPopupPanel .columns {
+    column-count: 1 !important;
+    -moz-column-count: 1 !important;
+    -webkit-column-count: 1 !important;
+  }
+
+  #studio_productListPopupPanel .tile {
+    display: block !important;
+    width: auto !important;
+  }
+
+  #studio_productListPopupPanel .tile .dropdown-content {
+    max-height: none !important;
+  }
+
+  #studio_searchPopupPanel {
+    padding: 12px !important;
+  }
+
+  #studio_searchPopupPanel .dropdown-content {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  #studio_searchPopupPanel .dropdown-content .search-input-box {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 12px;
+  }
+
+  #studio_searchPopupPanel .search-input-box .search-input {
+    flex: 1 1 auto;
+    width: auto !important;
+    min-width: 0;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    box-sizing: border-box;
+    font-size: 16px;
+    float: none !important;
+  }
+
+  #studio_searchPopupPanel .search-input-box .search-btn {
+    flex: 0 0 44px;
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  #studio_searchPopupPanel .search-options-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+
+  #studio_searchPopupPanel .search-option-box {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+  }
+
+  #studio_myStaffPopupPanel .dropdown-item {
+    min-height: 44px;
+    line-height: 44px;
+    box-sizing: border-box;
+  }
+
+  #studio_productListPopupPanel .dropdown-item {
+    min-height: 44px;
+    line-height: 44px;
+    box-sizing: border-box;
+  }
+
+  /* --------------------------------------------------------- side drawer */
+
+  #studioPageContent > nav#studio_sidePanel {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: min(86vw, 320px) !important;
+    max-width: 320px;
+    height: auto !important;
+    margin: 0 !important;
+    padding:
+      env(safe-area-inset-top, 0px)
+      0
+      env(safe-area-inset-bottom, 0px) !important;
+    display: flex !important;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow: hidden !important;
+    background: #ffffff;
+    color: #333333;
+    box-shadow: 0 0 28px rgba(0, 0, 0, .36);
+    z-index: 310;
+    visibility: hidden;
+    transform: translateX(-105%);
+    transition: transform .22s ease, visibility 0s linear .22s;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body[class^="dark-"] #studioPageContent > nav#studio_sidePanel,
+  body[class*=" dark-"] #studioPageContent > nav#studio_sidePanel {
+    background: #333333;
+    color: rgba(255, 255, 255, .92);
+  }
+
+  html.oom-menu-open #studioPageContent > nav#studio_sidePanel {
+    visibility: visible;
+    transform: translateX(0);
+    transition: transform .22s ease, visibility 0s linear 0s;
+  }
+
+  html.oom-menu-open,
+  html.oom-menu-open body {
+    overflow: hidden !important;
+  }
+
+  #studioPageContent > nav#studio_sidePanel > .ui-resizable-handle {
+    display: none !important;
+  }
+
+  .oom-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    height: 56px;
+    padding: 0 6px 0 16px;
+    border-bottom: 1px solid rgba(128, 128, 128, .25);
+    box-sizing: border-box;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .oom-drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .oom-drawer-close:active {
+    background: rgba(128, 128, 128, .18);
+  }
+
+  #studioPageContent > nav#studio_sidePanel .new-content {
+    flex: 0 0 auto;
+    padding: 10px 14px 4px;
+    box-sizing: border-box;
+  }
+
+  #studioPageContent > nav#studio_sidePanel .nav-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0 14px 18px;
+    box-sizing: border-box;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #studioPageContent > nav#studio_sidePanel .layout-bottom-spacer {
+    padding: 10px 0;
+  }
+
+  #studioPageContent > nav#studio_sidePanel .nav-content .menu-list .menu-item {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  #studioPageContent > nav#studio_sidePanel .nav-content .menu-list .menu-item > .category-wrapper {
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+    align-items: center;
+  }
+
+  #studioPageContent > nav#studio_sidePanel .nav-content .menu-list .menu-item > .category-wrapper > .menu-item-label.outer-text,
+  #studioPageContent > nav#studio_sidePanel .nav-content .menu-list .menu-item.none-sub-list > .menu-item-label.outer-text {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    line-height: 1.3;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  #studioPageContent > nav#studio_sidePanel .nav-content .menu-list .menu-sub-item > .menu-item-label.outer-text {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    line-height: 1.3;
+  }
+
+  #studioPageContent > nav#studio_sidePanel #treeViewContainer .tree-node {
+    height: 44px !important;
+    line-height: 44px !important;
+  }
+
+  #studioPageContent > nav#studio_sidePanel #treeViewContainer .tree-node > .jstree-wholerow {
+    height: 44px !important;
+    line-height: 44px !important;
+  }
+
+  #studioPageContent > nav#studio_sidePanel #treeViewContainer .tree-node > a {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    width: calc(100% - 30px);
+    min-height: 44px;
+    line-height: 1.3;
+    box-sizing: border-box;
+  }
+
+  #studioPageContent > nav#studio_sidePanel #treeViewContainer .tree-node > .jstree-icon {
+    min-height: 44px;
+  }
+
+  #studioPageContent > nav#studio_sidePanel .studio-action-panel {
+    min-width: 180px;
+    max-width: calc(100vw - 28px);
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  #studioPageContent > nav#studio_sidePanel .studio-action-panel .dropdown-item {
+    min-height: 44px;
+    line-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .oom-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(0, 0, 0, .46);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .22s ease, visibility .22s linear;
+    touch-action: none;
+  }
+
+  html.oom-menu-open .oom-backdrop {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* -------------------------------------------------------------- main */
+
+  #studioPageContent > main {
+    display: block !important;
+    height: auto !important;
+    min-height: 0;
+    margin: 0 !important;
+    padding:
+      10px
+      calc(10px + env(safe-area-inset-right, 0px))
+      24px
+      calc(10px + env(safe-area-inset-left, 0px)) !important;
+    box-sizing: border-box;
+  }
+
+  #studioPageContent > aside {
+    display: none !important;
+  }
+
+  #studioPageContent .page-content {
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  #studioPageContent .page-content .layout-bottom-spacer {
+    padding: 10px 0;
+  }
+
+  /* ------------------------------------------------------- Files module */
+
+  #mainContent {
+    min-width: 0 !important;
+    width: 100% !important;
+    overflow: visible !important;
+    box-sizing: border-box;
+  }
+
+  #mainContentHeader.contentMenu {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: nowrap !important;
+    gap: 2px;
+    width: auto !important;
+    max-width: 100%;
+    margin: 0 0 4px !important;
+    padding: 2px 0 !important;
+    position: static !important;
+    left: auto !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    box-sizing: border-box;
+  }
+
+  #mainContentHeader.contentMenu::-webkit-scrollbar {
+    display: none;
+  }
+
+  #mainContentHeader.contentMenu > li {
+    float: none !important;
+    flex: 0 0 auto;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 10px !important;
+    box-sizing: border-box;
+    font-size: 13px;
+  }
+
+  #mainContentHeader.contentMenu > #switchViewFolder,
+  #mainContentHeader.contentMenu > .menu-action-on-top {
+    display: none !important;
+  }
+
+  #mainContentHeaderSpacer {
+    display: none !important;
+  }
+
+  #studioPageContent .files-filter {
+    margin: 0 0 6px !important;
+  }
+
+  #studioPageContent .files-filter .advansed-filter {
+    margin-bottom: 6px !important;
+  }
+
+  #studioPageContent .files-filter .advansed-filter-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    position: relative;
+  }
+
+  #studioPageContent .files-filter .advansed-filter-hint,
+  #studioPageContent .files-filter .advansed-filter-hint-popup-helper {
+    display: none !important;
+  }
+
+  #studioPageContent .files-filter .advansed-filter-label {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 4px !important;
+    box-sizing: border-box;
+  }
+
+  #studioPageContent .files-filter .advansed-filter-state {
+    position: static !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    box-sizing: border-box;
+  }
+
+  #studioPageContent .files-filter .advansed-filter-sort-container {
+    position: static !important;
+    right: auto !important;
+    top: auto !important;
+    margin-left: auto;
+    padding: 0 18px 0 0 !important;
+    line-height: 1.3;
+    box-sizing: border-box;
+  }
+
+  #studioPageContent .files-filter .advansed-filter-sort-container .title {
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  #studioPageContent .files-filter .advansed-item-list {
+    max-width: calc(100vw - 20px);
+  }
+
+  #filesMainContent {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  #filesMainContent .folders-separator,
+  #filesMainContent .files-separator {
+    display: none !important;
+  }
+
+  #filesMainContent .file-row,
+  #filesMainContent.thumbnails .file-row {
+    display: grid !important;
+    grid-template-columns: 40px 32px minmax(0, 1fr) 44px;
+    grid-template-areas: "check icon info menu";
+    align-items: center;
+    column-gap: 4px;
+    height: auto !important;
+    min-height: 64px;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 8px 4px 8px 0 !important;
+    float: none !important;
+    box-sizing: border-box;
+    position: relative;
+    touch-action: manipulation;
+  }
+
+  #filesMainContent .file-row > .checkbox {
+    grid-area: check;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 44px;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+  }
+
+  #filesMainContent .file-row > .checkbox input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+  }
+
+  #filesMainContent .file-row > .checkbox input[type="radio"] {
+    display: none !important;
+  }
+
+  #filesMainContent .file-row > .thumb-file,
+  #filesMainContent .file-row > .thumb-folder {
+    grid-area: icon;
+    float: none !important;
+    margin: 0 !important;
+    width: 32px;
+    height: 32px;
+  }
+
+  #filesMainContent .file-row > .thumb-img {
+    display: none !important;
+  }
+
+  #filesMainContent .file-row > .entry-info {
+    grid-area: info;
+    display: block !important;
+    float: none !important;
+    width: auto !important;
+    min-width: 0;
+  }
+
+  #filesMainContent .file-row .entry-title {
+    display: block !important;
+    float: none !important;
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0;
+    margin: 0 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+
+  #filesMainContent .file-row .entry-title .name,
+  #filesMainContent .file-row.folder-row .entry-title .name {
+    display: block;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+
+  #filesMainContent .file-row .entry-title .name a {
+    display: block;
+    width: auto !important;
+    max-width: 100%;
+    padding: 4px 0;
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  #filesMainContent .file-row .entry-title .name a .file-extension {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+  }
+
+  #filesMainContent .file-row .entry-descr {
+    display: block !important;
+    float: none !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 2px 0 0;
+    white-space: normal !important;
+    overflow: visible !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+
+  #filesMainContent .file-row .entry-descr .create-by {
+    max-width: none !important;
+  }
+
+  #filesMainContent .file-row > .menu-small {
+    grid-area: menu;
+    float: none !important;
+    justify-self: end;
+    align-self: center;
+    width: 14px;
+    height: 14px;
+    margin: 0 15px 0 0 !important;
+    position: relative !important;
+    right: auto !important;
+    bottom: auto !important;
+    z-index: 2;
+  }
+
+  #filesMainContent .file-row > .menu-small::before {
+    content: "";
+    position: absolute;
+    inset: -15px;
+  }
+
+  #filesMainContent .file-row .entry-descr-compact,
+  #filesMainContent .file-row .btn-row,
+  #filesMainContent .file-row .file-edit,
+  #filesMainContent .file-row .file-editing,
+  #filesMainContent .file-row .file-lock,
+  #filesMainContent .file-row .template-action,
+  #filesMainContent .file-row .favorite,
+  #filesMainContent .file-row .version,
+  #filesMainContent .file-row .convert-action,
+  #filesMainContent .file-row .fillform-action {
+    display: none !important;
+  }
+
+  #filesMainContent .file-row .new-label-menu {
+    display: inline-block;
+    margin: 0 0 0 6px;
+    vertical-align: middle;
+  }
+
+  #filesMainContent .file-row.row-rename .input-rename {
+    width: 100% !important;
+    height: 40px;
+    margin: 0 !important;
+    padding: 6px 10px !important;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+
+  #filesMainContent .file-row.checkloading > .checkbox {
+    background-position: center !important;
+  }
+
+  /* File actions are a bottom sheet on a phone: the desktop popup has too
+     many items to fit under a row on a short screen. */
+  #filesActionPanel,
+  #filesActionsPanel,
+  #filesSelectorPanel,
+  #folderParentActionPanel,
+  #filesVersionPanel,
+  #filesMovePanel,
+  #foldersMovePanel,
+  #filesNewsPanel,
+  #filesTemplatesPanel {
+    position: fixed !important;
+    top: auto !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    left: calc(8px + env(safe-area-inset-left, 0px)) !important;
+    right: calc(8px + env(safe-area-inset-right, 0px)) !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 64px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box;
+    z-index: 320 !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  #filesActionPanel .dropdown-item,
+  #filesActionsPanel .dropdown-item,
+  #filesSelectorPanel .dropdown-item,
+  #folderParentActionPanel .dropdown-item,
+  #filesVersionPanel .dropdown-item,
+  #filesMovePanel .dropdown-item,
+  #foldersMovePanel .dropdown-item {
+    min-height: 44px;
+    line-height: 44px;
+    box-sizing: border-box;
+  }
+
+  #filesActionPanel .dropdown-content,
+  #filesActionsPanel .dropdown-content,
+  #filesSelectorPanel .dropdown-content,
+  #folderParentActionPanel .dropdown-content,
+  #filesVersionPanel .dropdown-content,
+  #filesMovePanel .dropdown-content,
+  #foldersMovePanel .dropdown-content,
+  #filesNewsPanel .dropdown-content,
+  #filesTemplatesPanel .dropdown-content {
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  #filesActionPanel .dropdown-content li,
+  #filesActionsPanel .dropdown-content li,
+  #filesSelectorPanel .dropdown-content li,
+  #folderParentActionPanel .dropdown-content li,
+  #filesVersionPanel .dropdown-content li,
+  #filesMovePanel .dropdown-content li,
+  #foldersMovePanel .dropdown-content li,
+  #filesNewsPanel .dropdown-content li,
+  #filesTemplatesPanel .dropdown-content li {
+    max-width: none !important;
+  }
+
+  /* Keep the normal list layout even when the user's saved view is the
+     thumbnail grid. The mobile screen is too narrow for 204px tiles. */
+  #filesMainContent.thumbnails {
+    display: block !important;
+    margin-top: 0 !important;
+  }
+
+  #filesMainContent.thumbnails .file-row {
+    display: grid !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 64px !important;
+    margin: 0 !important;
+    padding: 8px 4px 8px 0 !important;
+    justify-content: normal !important;
+    background: none !important;
+    border-top: 0 !important;
+    border-right: 0 !important;
+    border-left: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #filesMainContent.thumbnails .file-row > .checkbox,
+  #filesMainContent.thumbnails .file-row > .thumb-file,
+  #filesMainContent.thumbnails .file-row > .thumb-folder,
+  #filesMainContent.thumbnails .file-row > .entry-info,
+  #filesMainContent.thumbnails .file-row > .menu-small {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+  }
+
+  #filesMainContent.thumbnails .file-row > .checkbox {
+    display: flex !important;
+  }
+
+  #filesMainContent.thumbnails .file-row > .thumb-file,
+  #filesMainContent.thumbnails .file-row > .thumb-folder {
+    display: block !important;
+    width: 32px !important;
+    height: 32px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #filesMainContent.thumbnails .file-row > .entry-info {
+    width: auto !important;
+    height: auto !important;
+  }
+
+  #filesMainContent.thumbnails .file-row .entry-title {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  #filesMainContent.thumbnails .file-row .entry-title .name {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  #filesMainContent.thumbnails .file-row .entry-title .name a {
+    width: auto !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  #filesMainContent.thumbnails .file-row.min .entry-title,
+  #filesMainContent.thumbnails .file-row.min .entry-title .name {
+    top: auto !important;
+    left: auto !important;
+    height: auto !important;
+    position: static !important;
+  }
+
+  #filesMainContent.thumbnails .file-row .new-label-menu {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+  }
+
+  #filesMainContent.thumbnails .file-row .entry-descr {
+    display: block !important;
+  }
+
+  #filesMainContent.thumbnails .file-row .menu-small {
+    position: relative !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 0 15px 0 0 !important;
+  }
+
+  /* Empty folder / search results. The desktop screen is 687px wide and
+     uses a two-column table; stack it into one column on the phone. */
+  html.oom-mobile #studioPageContent .noContentBlock.emptyScrCtrl {
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 28px 0 !important;
+    box-sizing: border-box;
+  }
+
+  html.oom-mobile #studioPageContent .noContentBlock.emptyScrCtrl > table,
+  html.oom-mobile #studioPageContent .noContentBlock.emptyScrCtrl > table > tbody,
+  html.oom-mobile #studioPageContent .noContentBlock.emptyScrCtrl > table > tbody > tr,
+  html.oom-mobile #studioPageContent .noContentBlock.emptyScrCtrl > table > tbody > tr > td {
+    display: block !important;
+    width: auto !important;
+  }
+
+  html.oom-mobile #studioPageContent .noContentBlock.emptyScrCtrl .emptyScrImage {
+    margin: 0 auto 16px !important;
+  }
+
+  html.oom-mobile #studioPageContent .noContentBlock.emptyScrCtrl .emptyScrTd {
+    padding: 0 4px !important;
+    text-align: center !important;
+  }
+
+  html.oom-mobile #studioPageContent .noContentBlock.emptyScrCtrl .emptyScrHeadDscr {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  html.oom-mobile #studioPageContent .noContentBlock.emptyScrCtrl .emptyScrDscr {
+    max-width: none !important;
+    margin: 12px auto 0 !important;
+    text-align: left;
+  }
+
+  html.oom-mobile #studioPageContent .emptyContainer_dragDrop {
+    display: none !important;
+  }
+
+  /* ------------------------------------------------------ sharing dialog */
+
+  #sharingDialog {
+    width: calc(100vw - 16px) !important;
+    max-width: 480px;
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    box-sizing: border-box;
+  }
+
+  #sharingDialog .popupContainerClass {
+    width: 100% !important;
+    max-height: inherit;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  #sharingDialog .containerHeaderBlock {
+    flex: 0 0 auto;
+    padding: 8px 6px 8px 14px !important;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+
+  #sharingDialog .containerHeaderBlock td:first-of-type {
+    max-width: none !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  #sharingDialog .containerHeaderBlock .popupCancel {
+    width: 44px;
+    vertical-align: top;
+  }
+
+  #sharingDialog .containerHeaderBlock .cancelButton {
+    width: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 28px;
+    line-height: 44px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  #sharingDialog .containerBodyBlock {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+  }
+
+  #sharingDialog .dialog-content-container {
+    padding: 0 12px 10px;
+    box-sizing: border-box;
+  }
+
+  #sharingDialog .dialog-content-container .top-button-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  #sharingDialog .dialog-content-container .top-button-container .button,
+  #sharingDialog .bottom-button-container .button {
+    min-height: 44px;
+    height: auto !important;
+    line-height: 44px !important;
+    padding: 0 14px !important;
+    box-sizing: border-box;
+    font-size: 14px;
+  }
+
+  #sharingDialog .dialog-content-container .top-button-container .splitter-buttons {
+    display: none;
+  }
+
+  #sharingDialog .dialog-content-container .us-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #sharingDialog .dialog-content-container .us-search input.textEdit {
+    flex: 1 1 180px;
+    width: auto !important;
+    min-width: 0;
+    height: 44px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+
+  #sharingDialog .dialog-content-container .us-popup-dialog {
+    max-width: calc(100vw - 40px);
+    box-sizing: border-box;
+  }
+
+  #sharingDialog .dialog-content-container .content-list {
+    height: auto !important;
+    max-height: 38vh;
+    min-height: 100px;
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  #sharingDialog .dialog-content-container .content-list .us-name {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  #sharingDialog .dialog-content-container .content-list .us-name-text {
+    max-width: none !important;
+  }
+
+  #sharingDialog .dialog-content-container .content-list .us-name .us-name-text i {
+    display: inline;
+  }
+
+  #sharingDialog .bottom-button-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  #sharingDialog .bottom-button-container .splitter-buttons {
+    display: none;
+  }
+
+  #sharingDialog .bottom-button-container .settings-link-container {
+    flex: 1 0 100%;
+    order: 10;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  html.oom-mobile div.blockUI.blockOverlay {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  html.oom-mobile div.blockUI.blockMsg:has(.popupContainerClass) {
+    width: calc(100vw - 16px) !important;
+    max-width: 480px !important;
+    left: 50% !important;
+    top: 50% !important;
+    margin-left: 0 !important;
+    margin-top: 0 !important;
+    transform: translate(-50%, -50%) !important;
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    box-sizing: border-box;
+  }
+
+  html.oom-mobile div.blockUI.blockMsg #sharingDialog {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  html.oom-mobile .popup-modal {
+    max-width: calc(100vw - 16px) !important;
+    box-sizing: border-box;
+  }
+
+  html.oom-mobile .popup-modal > .popupContainerClass {
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  html.oom-mobile .popupContainerClass {
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  html.oom-mobile .popup-modal .containerHeaderBlock,
+  html.oom-mobile .popupContainerClass .containerHeaderBlock {
+    padding: 8px 6px 8px 14px !important;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+
+  html.oom-mobile .popup-modal .containerHeaderBlock table,
+  html.oom-mobile .popupContainerClass .containerHeaderBlock table {
+    width: 100% !important;
+  }
+
+  html.oom-mobile .popup-modal .containerHeaderBlock td:first-of-type,
+  html.oom-mobile .popupContainerClass .containerHeaderBlock td:first-of-type {
+    max-width: none !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  html.oom-mobile .popup-modal .containerHeaderBlock .popupCancel,
+  html.oom-mobile .popupContainerClass .containerHeaderBlock .popupCancel {
+    width: 44px;
+    vertical-align: top;
+  }
+
+  html.oom-mobile .popup-modal .containerHeaderBlock .cancelButton,
+  html.oom-mobile .popupContainerClass .containerHeaderBlock .cancelButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 28px;
+    line-height: 1;
+    box-sizing: border-box;
+  }
+
+  html.oom-mobile .popup-modal .small-button-container .button,
+  html.oom-mobile .popup-modal .middle-button-container .button,
+  html.oom-mobile .popup-modal .bottom-button-container .button,
+  html.oom-mobile .popupContainerClass .small-button-container .button,
+  html.oom-mobile .popupContainerClass .middle-button-container .button,
+  html.oom-mobile .popupContainerClass .bottom-button-container .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    height: auto !important;
+    line-height: 1.2 !important;
+    padding: 0 14px !important;
+    box-sizing: border-box;
+  }
+
+  html.oom-mobile .popupContainerClass input[type="text"],
+  html.oom-mobile .popupContainerClass input[type="email"],
+  html.oom-mobile .popupContainerClass input[type="password"],
+  html.oom-mobile .popupContainerClass input[type="search"],
+  html.oom-mobile .popupContainerClass textarea {
+    max-width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+
+  /* ---------------------------------------------------------- auth page */
+
+  #studioPageContent .auth-form-page {
+    padding: 18px 0 32px !important;
+    text-align: left;
+    box-sizing: border-box;
+  }
+
+  #GreetingBlock.authForm,
+  #GreetingBlock.authForm.help-block-none {
+    display: block !important;
+    width: 100% !important;
+    max-width: 400px;
+    margin: 0 auto !important;
+    padding-bottom: 16px !important;
+    box-sizing: border-box;
+  }
+
+  #GreetingBlock.authForm div.header {
+    min-height: 0 !important;
+    margin-bottom: 16px !important;
+    text-align: center;
+  }
+
+  #GreetingBlock.authForm div.header img.logo {
+    margin: 0 auto 8px !important;
+    max-width: min(216px, 100%) !important;
+    max-height: 48px !important;
+  }
+
+  #GreetingBlock.authForm div.header .header-base {
+    text-align: center !important;
+    font-size: 22px !important;
+  }
+
+  #GreetingBlock #authForm.auth-form {
+    display: block !important;
+    float: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+  }
+
+  #authForm .login {
+    width: 100% !important;
+  }
+
+  #authForm .pwdLoginTextbox {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 46px;
+    padding: 10px 12px !important;
+    box-sizing: border-box;
+    font-size: 16px !important;
+    line-height: 1.3;
+  }
+
+  #authForm .auth-form_password {
+    margin-top: 12px !important;
+  }
+
+  #authForm .auth-form_submenu {
+    margin-top: 16px !important;
+  }
+
+  #authForm .auth-form_subtext {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    text-align: left;
+    line-height: 1.4;
+  }
+
+  #authForm .auth-form_subtext .float-right {
+    float: none !important;
+    order: 2;
+    margin-left: auto;
+  }
+
+  #authForm .auth-form_subtext > div {
+    order: 1;
+  }
+
+  #authForm .auth-form_subtext input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0 6px 0 0;
+    vertical-align: middle;
+  }
+
+  #authForm .auth-form_subtext label {
+    vertical-align: middle;
+    line-height: 1.4;
+  }
+
+  #authForm .auth-form_subtext .HelpCenterSwitcher {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-left: 2px;
+  }
+
+  #authForm .auth-form_submenu_login {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  #authForm .auth-form_submenu_login .signIn,
+  #authForm #loginButton {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    float: none !important;
+    width: 100% !important;
+    min-height: 48px;
+    height: 48px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    font-size: 16px;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  #authForm #ssoButton,
+  #authForm .auth-form_sso .singleSignOn {
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    min-height: 48px;
+    line-height: 48px !important;
+    font-size: 16px !important;
+  }
+
+  #authForm .auth-form_message .errorBox,
+  #authForm .auth-form_message .confirmBox {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  #GreetingBlock .help-block-signin {
+    float: none !important;
+    width: 100%;
+    margin-top: 20px;
+    text-align: left;
+  }
+
+  #GreetingBlock .help-block-signin .signUpBlock {
+    width: auto !important;
+    max-width: 100%;
+  }
+
+  #GreetingBlock.authForm div.addition {
+    margin-bottom: 20px !important;
+  }
+}
+
+/* Very narrow screens: the logo is the only element that can be dropped
+   without losing a control.  The menu, product icon, search and seasonal
+   buttons still fit. */
+@media screen and (max-width: 359px) and (hover: none) and (pointer: coarse) {
+  .studio-top-panel .studio-top-logo {
+    display: none !important;
+  }
+}
+
+/* The People profile card has a 200px photo column and a 130px label column.
+   On the narrowest phones they do not fit side by side. */
+@media screen and (max-width: 380px) and (hover: none) and (pointer: coarse) {
+  html.oom-mobile #studioPageContent .userProfileCard .additionInfo {
+    float: none !important;
+    width: auto !important;
+    margin: 0 auto 16px !important;
+  }
+
+  html.oom-mobile #studioPageContent .userProfileCard .additionInfo .action-block {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  html.oom-mobile #studioPageContent .userProfileCard .userInfo {
+    margin-left: 0 !important;
+    clear: both !important;
+  }
+}
