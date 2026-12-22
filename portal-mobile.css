@@ -2447,6 +2447,159 @@
   #asc_calendar .fc-event-info {
     font-size: clamp(9px, 2vw, 11px) !important;
   }
+
+  /* ------------------------------------------------- CRM onboarding sheet */
+
+  .dashboard-center-box {
+    position: fixed !important;
+    top: calc(56px + var(--oom-garland-band, 0px) + env(safe-area-inset-top, 0px)) !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 50% !important;
+    right: auto !important;
+    width: calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)) !important;
+    max-width: 660px !important;
+    margin: 0 !important;
+    padding: 20px 16px !important;
+    transform: translateX(-50%) !important;
+    overflow-y: auto !important;
+    box-sizing: border-box;
+  }
+
+  .dashboard-center-box .close {
+    right: 8px !important;
+    top: 8px !important;
+    width: 44px !important;
+    height: 44px !important;
+    line-height: 40px !important;
+    font-size: 32px !important;
+    text-align: center !important;
+    z-index: 2;
+  }
+
+  .dashboard-center-box .content {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .dashboard-center-box .slick-carousel {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Slick's fade mode keeps every slide absolutely positioned and sets a
+     pixel height on the list.  With a stacked image/text card the height is
+     no longer the desktop 260px, so let the active slide define the height. */
+  .dashboard-center-box .slick-carousel .slick-list,
+  .dashboard-center-box .slick-carousel .slick-track {
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+  }
+
+  .dashboard-center-box .slick-carousel .slick-track {
+    left: 0 !important;
+  }
+
+  .dashboard-center-box .slick-carousel .slick-slide {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    float: none !important;
+    display: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: auto !important;
+  }
+
+  .dashboard-center-box .slick-carousel .slick-slide.slick-active {
+    display: block !important;
+  }
+
+  .dashboard-center-box .slick-carousel-item,
+  .dashboard-center-box .module-block {
+    float: none !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .dashboard-center-box .module-block .img {
+    float: none !important;
+    display: block !important;
+    width: 100% !important;
+    height: 160px !important;
+    margin: 0 auto 8px !important;
+    padding: 0 !important;
+    background-position: center top !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    box-sizing: border-box;
+  }
+
+  .dashboard-center-box .module-block .text {
+    float: none !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .dashboard-center-box .module-block .title {
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+    margin: 10px 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .dashboard-center-box .module-block .text p {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    margin: 10px 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .dashboard-center-box .dashboard-buttons {
+    margin: 14px 0 20px !important;
+    text-align: center !important;
+  }
+
+  .dashboard-center-box .dashboard-buttons .create-button {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+    min-height: 48px;
+    padding: 10px 12px !important;
+    box-sizing: border-box;
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  .dashboard-center-box .slick-prev,
+  .dashboard-center-box .slick-next {
+    display: none !important;
+  }
+
+  .dashboard-center-box .slick-dots {
+    position: static !important;
+    left: auto !important;
+    bottom: auto !important;
+    margin: 8px 0 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    list-style: none !important;
+  }
+
+  .dashboard-center-box .slick-dots li {
+    margin: 0 !important;
+  }
 }
 
 /* Calendar: once the toolbar no longer fits on the left and right, put the
