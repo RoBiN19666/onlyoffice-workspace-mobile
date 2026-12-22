@@ -657,6 +657,13 @@
     font-size: 13px;
   }
 
+  /* Settings and other non-list views hide the file action bar through an
+     inline display:none.  Respect that state instead of forcing the bar open. */
+  #mainContentHeader.contentMenu[style*="display: none"],
+  #mainContentHeader.contentMenu[style*="display:none"] {
+    display: none !important;
+  }
+
   #mainContentHeader.contentMenu > li[style*="display: none"],
   #mainContentHeader.contentMenu > li[style*="display:none"],
   #mainContentHeader.contentMenu > li.display-none {
@@ -769,6 +776,44 @@
   #studioPageContent .files-filter .advansed-filter-list .item-group > .title {
     max-width: 100% !important;
     box-sizing: border-box;
+  }
+
+  /* The advanced-filter search field used to shrink to the ~50px left over
+     between the filter label and the sort control.  Give the whole filter
+     input its own row and let the query field fill it. */
+  #studioPageContent .files-filter .advansed-filter-container {
+    display: flex;
+    align-items: center;
+    flex: 1 1 calc(100% - 68px) !important;
+    width: auto !important;
+    max-width: calc(100% - 68px) !important;
+    min-width: 0;
+    height: 40px;
+    margin: 0 0 0 68px !important;
+    box-sizing: border-box;
+  }
+
+  #studioPageContent .files-filter .advansed-filter-container > .advansed-filter-input {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0;
+    height: 38px;
+    margin-left: 30px !important;
+  }
+
+  #studioPageContent .files-filter .advansed-filter-container > .advansed-filter-input input {
+    width: 100% !important;
+    height: 38px !important;
+    margin: 0 !important;
+    padding: 8px 6px !important;
+    box-sizing: border-box;
+    font-size: 16px;
+    line-height: 1.3 !important;
+  }
+
+  #studioPageContent .files-filter .advansed-filter-container > .advansed-filter-button {
+    top: 50% !important;
+    margin-top: -10px !important;
   }
 
   #filesMainContent {
