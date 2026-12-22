@@ -7,6 +7,7 @@
  *   - shows the current user's avatar in the top bar (or a placeholder when
  *     no avatar is available) when the user name is hidden.
  *   - closes the inline file version history before the row action sheet.
+ *   - lets the People filter reuse the mobile advanced-filter layout.
  *
  * It does not patch portal objects, XHR, templates or data.
  */
@@ -144,6 +145,13 @@
             refs.productAttrs.push('title');
         }
         refs.product = item;
+    }
+
+    function adaptPeopleFilter(refs) {
+        var filter = document.getElementById('peopleFilter');
+        if (!filter || filter.classList.contains('files-filter')) return;
+        filter.classList.add('files-filter');
+        refs.peopleFilter = filter;
     }
 
     function addTopbarMenu(refs) {
@@ -351,6 +359,7 @@
 
         addAvatar(refs);
         labelProductMenu(refs);
+        adaptPeopleFilter(refs);
         state.refs = refs;
     }
 
@@ -374,6 +383,9 @@
             for (var j = 0; j < refs.productAttrs.length; j++) {
                 refs.product.removeAttribute(refs.productAttrs[j]);
             }
+        }
+        if (refs.peopleFilter) {
+            refs.peopleFilter.classList.remove('files-filter');
         }
         if (refs.nav) {
             refs.nav.removeAttribute('aria-hidden');
