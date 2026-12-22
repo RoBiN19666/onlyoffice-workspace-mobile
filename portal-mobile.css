@@ -58,10 +58,10 @@
   }
 
   /* The holiday layer can show its garland above the portal header.  Reserve
-     exactly its 26px strip, below the notch, so bulbs never cover the top-bar
+     a compact 16px strip, below the notch, so bulbs never cover the top-bar
      controls. */
   html.oom-mobile.oom-garland-ready.xin-compact:not(.xin-off):has(#xin-garland) {
-    --oom-garland-band: 26px;
+    --oom-garland-band: 16px;
   }
   html.oom-mobile.oom-garland-ready.xin-compact:not(.xin-off):has(#xin-garland) .studio-top-panel.mainPageLayout {
     padding-top: calc(var(--oom-garland-band) + env(safe-area-inset-top, 0px)) !important;
