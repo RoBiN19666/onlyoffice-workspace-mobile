@@ -276,6 +276,7 @@
         if (!document.getElementById('studioPageContent')) return;
 
         document.documentElement.classList.add('oom-mobile');
+        document.documentElement.classList.add('oom-garland-ready');
         if (document.querySelector('.auth-form-page') ||
             (document.getElementById('authForm') && !document.getElementById('studio_sidePanel'))) {
             document.documentElement.classList.add('oom-auth');
@@ -335,7 +336,7 @@
         }
 
         state.refs = null;
-        document.documentElement.classList.remove('oom-mobile', 'oom-auth', 'oom-menu-open');
+        document.documentElement.classList.remove('oom-mobile', 'oom-auth', 'oom-menu-open', 'oom-garland-ready');
     }
 
     function sync() {

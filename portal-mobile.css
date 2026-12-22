@@ -57,6 +57,16 @@
     z-index: 100 !important;
   }
 
+  /* The holiday layer can show its garland above the portal header.  Reserve
+     exactly its 26px strip, below the notch, so bulbs never cover the top-bar
+     controls. */
+  html.oom-mobile.oom-garland-ready.xin-compact:not(.xin-off):has(#xin-garland) {
+    --oom-garland-band: 26px;
+  }
+  html.oom-mobile.oom-garland-ready.xin-compact:not(.xin-off):has(#xin-garland) .studio-top-panel.mainPageLayout {
+    padding-top: calc(var(--oom-garland-band) + env(safe-area-inset-top, 0px)) !important;
+  }
+
   .studio-top-panel > ul {
     display: flex !important;
     align-items: center;
@@ -421,6 +431,12 @@
     overflow: hidden !important;
   }
 
+  /* The side drawer covers the screen; do not let the garland overlay its
+     header and close button while it is open. */
+  html.oom-mobile.xin-compact.oom-menu-open body #xin-garland {
+    display: none !important;
+  }
+
   #studioPageContent > nav#studio_sidePanel > .ui-resizable-handle {
     display: none !important;
   }
@@ -734,8 +750,8 @@
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
-    max-height: calc(100vh - 145px);
-    max-height: calc(100dvh - 145px);
+    max-height: calc(100vh - 145px - var(--oom-garland-band, 0px) - env(safe-area-inset-top, 0px));
+    max-height: calc(100dvh - 145px - var(--oom-garland-band, 0px) - env(safe-area-inset-top, 0px));
     overflow-x: hidden !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch;
