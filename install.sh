@@ -54,11 +54,12 @@ cat <<'EOF'
 
 Installed.
 
-The layer is active on touch screens up to 1023 CSS px.  Desktop browsers
-receive the same HTML, but the stylesheet's media query does not apply and
-the script does nothing.
+The layer is active at widths up to 1023 CSS px.  Desktop browsers wider
+than that receive the same HTML, but the stylesheet's media query does not
+apply and the script does nothing.  DevTools "Responsive" mode works by
+width alone, without selecting a touch device.
 
-Reload the portal on the phone with Ctrl+F5 (or close the tab and reopen it).
+Reload the portal with Ctrl+F5 (or close the tab and reopen it).
 Verify the injection in the HTML of a portal page (or use PORTAL_URL=... when
 installing to run the optional asset check).
 Rollback: sudo ./uninstall.sh

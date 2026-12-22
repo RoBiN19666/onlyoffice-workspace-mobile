@@ -11,7 +11,7 @@
 (function () {
     'use strict';
 
-    var MEDIA = '(max-width: 1023px) and (hover: none) and (pointer: coarse)';
+    var MEDIA = '(max-width: 1023px)';
     var mql = window.matchMedia ? window.matchMedia(MEDIA) : null;
     var state = {
         active: false,
@@ -21,8 +21,7 @@
 
     function matches() {
         if (mql) return mql.matches;
-        return window.innerWidth <= 1023 &&
-            (('ontouchstart' in window) || (navigator.maxTouchPoints || 0) > 0);
+        return window.innerWidth <= 1023;
     }
 
     function visibleTopbar() {

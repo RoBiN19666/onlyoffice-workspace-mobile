@@ -3,11 +3,11 @@
  *
  * This sheet is injected only into pages based on the Workspace master page
  * (the portal's manifest link is used as an injection anchor).  All rules are
- * additionally limited to touch phones/tablets, so desktop layout is not
- * affected.
+ * additionally limited to screens up to 1023 CSS px; the normal desktop
+ * layout above that width is not affected.
  */
 
-@media screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+@media screen and (max-width: 1023px) {
   html.oom-mobile,
   html.oom-mobile body {
     max-width: 100%;
@@ -534,6 +534,15 @@
     min-height: 44px;
   }
 
+  #studioPageContent > nav#studio_sidePanel #treeViewContainer .tree-node .new-label-menu {
+    line-height: 16px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-top: 6px !important;
+    padding: 1px 5px !important;
+    box-sizing: border-box;
+  }
+
   #studioPageContent > nav#studio_sidePanel .studio-action-panel {
     min-width: 180px;
     max-width: calc(100vw - 28px);
@@ -606,24 +615,18 @@
   #mainContentHeader.contentMenu {
     display: flex !important;
     align-items: center;
-    flex-wrap: nowrap !important;
+    flex-wrap: wrap !important;
     gap: 2px;
     width: auto !important;
     max-width: 100%;
+    height: auto !important;
     margin: 0 0 4px !important;
     padding: 2px 0 !important;
     position: static !important;
     left: auto !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    overflow: visible !important;
+    white-space: normal !important;
     box-sizing: border-box;
-  }
-
-  #mainContentHeader.contentMenu::-webkit-scrollbar {
-    display: none;
   }
 
   #mainContentHeader.contentMenu > li {
@@ -636,6 +639,12 @@
     padding: 0 10px !important;
     box-sizing: border-box;
     font-size: 13px;
+  }
+
+  #mainContentHeader.contentMenu > li[style*="display: none"],
+  #mainContentHeader.contentMenu > li[style*="display:none"],
+  #mainContentHeader.contentMenu > li.display-none {
+    display: none !important;
   }
 
   #mainContentHeader.contentMenu > #switchViewFolder,
@@ -793,6 +802,7 @@
   #filesMainContent .file-row .entry-title .name,
   #filesMainContent .file-row.folder-row .entry-title .name {
     display: block;
+    float: none !important;
     width: auto !important;
     max-width: none !important;
     margin: 0 !important;
@@ -821,6 +831,7 @@
   #filesMainContent .file-row .entry-descr {
     display: block !important;
     float: none !important;
+    clear: both !important;
     width: auto !important;
     max-width: 100% !important;
     margin: 0 !important;
@@ -1215,15 +1226,56 @@
 
   #sharingDialog .dialog-content-container .content-list .us-name {
     min-height: 44px;
+    height: auto !important;
+    align-items: center;
     box-sizing: border-box;
   }
 
   #sharingDialog .dialog-content-container .content-list .us-name-text {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-width: 0;
     max-width: none !important;
+    height: auto !important;
+    padding-right: 0 !important;
+    white-space: normal !important;
+    overflow: visible !important;
   }
 
-  #sharingDialog .dialog-content-container .content-list .us-name .us-name-text i {
-    display: inline;
+  #sharingDialog .dialog-content-container .content-list .us-name .us-name-text > span,
+  #sharingDialog .dialog-content-container .content-list .us-name .us-name-text > i {
+    display: block !important;
+    flex: 0 1 auto;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.25;
+  }
+
+  #sharingDialog .dialog-content-container .content-list .us-name .us-name-text > i {
+    margin-top: 1px !important;
+    font-size: 11px;
+  }
+
+  #sharingDialog .dialog-content-container .content-list .us-name .us-settings {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 4px;
+  }
+
+  #sharingDialog .dialog-content-container .content-list .us-name .us-settings-item {
+    margin: 0 !important;
+  }
+
+  #sharingDialog .dialog-content-container .content-list .us-name .us-access {
+    flex: 0 0 auto;
   }
 
   #sharingDialog .bottom-button-container {
@@ -1516,7 +1568,7 @@
 /* Very narrow screens: the logo is the only element that can be dropped
    without losing a control.  The menu, product icon, search and seasonal
    buttons still fit. */
-@media screen and (max-width: 359px) and (hover: none) and (pointer: coarse) {
+@media screen and (max-width: 359px) {
   .studio-top-panel .studio-top-logo {
     display: none !important;
   }
@@ -1524,7 +1576,7 @@
 
 /* The People profile card has a 200px photo column and a 130px label column.
    On the narrowest phones they do not fit side by side. */
-@media screen and (max-width: 380px) and (hover: none) and (pointer: coarse) {
+@media screen and (max-width: 380px) {
   html.oom-mobile #studioPageContent .userProfileCard .additionInfo {
     float: none !important;
     width: auto !important;
