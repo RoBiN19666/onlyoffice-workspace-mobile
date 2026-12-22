@@ -4,7 +4,8 @@
  * The script only moves/adds presentational controls:
  *   - adds the menu button to the existing top bar;
  *   - opens the existing #studio_sidePanel as an off-canvas drawer;
- *   - adds a small avatar placeholder when the user name is hidden.
+ *   - shows the current user's avatar in the top bar (or a placeholder when
+ *     no avatar is available) when the user name is hidden.
  *   - closes the inline file version history before the row action sheet.
  *
  * It does not patch portal objects, XHR, templates or data.
@@ -62,10 +63,27 @@
         var avatar = document.createElement('span');
         avatar.className = 'oom-avatar';
         avatar.setAttribute('aria-hidden', 'true');
-        avatar.innerHTML =
+        var fallback =
             '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
             '<path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.25-8 5v2h16v-2c0-2.75-3.6-5-8-5z"></path>' +
             '</svg>';
+        var profile = window.Teamlab && window.Teamlab.profile;
+        var source = profile ? (profile.avatarBig || profile.avatar || profile.avatarSmall) : '';
+        if (source) {
+            var image = document.createElement('img');
+            image.className = 'oom-avatar-image';
+            image.alt = '';
+            image.decoding = 'async';
+            image.addEventListener('error', function () {
+                avatar.classList.remove('has-image');
+                avatar.innerHTML = fallback;
+            });
+            image.src = source;
+            avatar.classList.add('has-image');
+            avatar.appendChild(image);
+        } else {
+            avatar.innerHTML = fallback;
+        }
 
         var link = box.querySelector('.userLink');
         if (link) {

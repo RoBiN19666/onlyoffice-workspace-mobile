@@ -211,6 +211,19 @@
     fill: currentColor;
   }
 
+  .oom-avatar.has-image {
+    overflow: hidden;
+  }
+
+  .oom-avatar-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+  }
+
   .studio-top-panel .top-item-box {
     display: flex;
     align-items: center;
