@@ -1218,6 +1218,7 @@
   #sharingDialog .containerBodyBlock {
     flex: 1 1 auto;
     min-height: 0;
+    overflow-x: hidden !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch;
     box-sizing: border-box;
@@ -1225,6 +1226,15 @@
 
   #sharingDialog .dialog-content-container {
     padding: 0 12px 10px;
+    box-sizing: border-box;
+  }
+
+  /* Nested sharing subdialogs (additional parameters, messages, link
+     settings) use the desktop 430px width.  Clamp them to their containing
+     footer block and let long labels wrap instead of pushing the dialog
+     outside the right edge. */
+  #sharingDialog .us-popup-dialog {
+    max-width: 100% !important;
     box-sizing: border-box;
   }
 
