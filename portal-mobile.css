@@ -712,7 +712,9 @@
   }
 
   #studioPageContent .files-filter .advansed-filter-sort-container {
-    position: static !important;
+    /* Keep the sort-direction button anchored to the sort control, not to
+       the whole filter wrapper (otherwise it drops on the next row). */
+    position: relative !important;
     right: auto !important;
     top: auto !important;
     margin-left: auto;
