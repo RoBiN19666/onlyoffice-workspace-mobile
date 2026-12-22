@@ -2275,6 +2275,187 @@
     gap: 4px 8px;
     margin-left: auto;
   }
+
+  /* ---------------------------------------------------------- Calendar */
+
+  #asc_calendar {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box;
+  }
+
+  #asc_calendar #fc_container {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  #asc_calendar .fc-header-outer {
+    height: auto !important;
+    min-height: 44px;
+    overflow: visible !important;
+  }
+
+  #asc_calendar .fc-header {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center;
+    gap: 2px 6px;
+    height: auto !important;
+    min-height: 44px;
+    white-space: normal !important;
+  }
+
+  #asc_calendar .fc-header-left {
+    float: none !important;
+    width: auto !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: auto !important;
+    padding-left: 0 !important;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+  }
+
+  #asc_calendar .fc-header-center {
+    float: none !important;
+    width: auto !important;
+    flex: 0 0 auto;
+    min-width: 0;
+    height: auto !important;
+    text-align: center !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #asc_calendar .fc-header-right {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    float: none !important;
+    width: auto !important;
+    flex: 0 1 auto;
+    min-width: 0;
+    height: auto !important;
+    padding-right: 0 !important;
+    margin-left: auto;
+    text-align: right !important;
+    white-space: normal !important;
+  }
+
+  #asc_calendar .fc-header-today {
+    display: flex;
+    align-items: center;
+  }
+
+  #asc_calendar .fc-header-today .date-box {
+    width: auto !important;
+    padding: 0 4px !important;
+    white-space: nowrap;
+  }
+
+  #asc_calendar .fc-header-right .fc-calendar-buttons,
+  #asc_calendar .fc-header-right .fc-list-buttons {
+    float: none !important;
+    white-space: normal !important;
+  }
+
+  #asc_calendar .fc-header .fc-button {
+    margin: 0 !important;
+    min-height: 36px;
+    vertical-align: top;
+  }
+
+  #asc_calendar .fc-header .fc-button-inner {
+    padding: 0 6px !important;
+  }
+
+  #asc_calendar .fc-header .fc-button-content {
+    line-height: 36px !important;
+    font-size: 12px;
+  }
+
+  #asc_calendar .fc-button.fc-button-todo {
+    margin-left: 0 !important;
+  }
+
+  #asc_calendar .fc-header-title {
+    margin: 0 4px !important;
+  }
+
+  #asc_calendar .fc-header-title .link,
+  #asc_calendar .fc-header-title.month .link {
+    min-width: 0 !important;
+  }
+
+  #asc_calendar .fc-header-title h2 {
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+  }
+
+  #asc_calendar .fc-content,
+  #asc_calendar .fc-view {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  #asc_calendar .fc-border-separate {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+  }
+
+  #asc_calendar .fc-border-separate th,
+  #asc_calendar .fc-border-separate td {
+    min-width: 0 !important;
+    box-sizing: border-box;
+  }
+
+  #asc_calendar .fc-border-separate th {
+    padding: 2px 1px !important;
+    font-size: clamp(9px, 2.1vw, 12px) !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  #asc_calendar .fc-border-separate td {
+    padding: 0 !important;
+  }
+
+  #asc_calendar .fc-day-number {
+    font-size: clamp(11px, 2.5vw, 14px) !important;
+    margin: 2px !important;
+  }
+
+  #asc_calendar .fc-event-info {
+    font-size: clamp(9px, 2vw, 11px) !important;
+  }
+}
+
+/* Calendar: once the toolbar no longer fits on the left and right, put the
+   view buttons on their own row and drop the duplicate "today" date block. */
+@media screen and (max-width: 600px) {
+  html.oom-mobile #asc_calendar .fc-header-center,
+  html.oom-mobile #asc_calendar .fc-header-today {
+    display: none !important;
+  }
 }
 
 /* Very narrow screens: the logo is the only element that can be dropped
