@@ -5,6 +5,7 @@
  *   - adds the menu button to the existing top bar;
  *   - opens the existing #studio_sidePanel as an off-canvas drawer;
  *   - adds a small avatar placeholder when the user name is hidden.
+ *   - closes the inline file version history before the row action sheet.
  *
  * It does not patch portal objects, XHR, templates or data.
  */
@@ -228,6 +229,25 @@
         return false;
     }
 
+    function closeVersionHistory() {
+        var versions = document.getElementById('contentVersions');
+        if (!versions) return;
+        if (window.ASC && window.ASC.Files && window.ASC.Files.Folders &&
+            typeof window.ASC.Files.Folders.closeVersions === 'function') {
+            try {
+                window.ASC.Files.Folders.closeVersions();
+                return;
+            } catch (e) {
+                /* fall through to removing the inline panel */
+            }
+        }
+        var row = versions.parentNode;
+        if (row) {
+            row.classList.remove('display-versions', 'file-row-fix');
+        }
+        if (versions.parentNode) versions.parentNode.removeChild(versions);
+    }
+
     function bindEvents(refs) {
         refs.onMenuClick = function (event) {
             event.preventDefault();
@@ -245,6 +265,12 @@
             if (!state.menuOpen) return;
             if (isNavigationLink(event.target, refs.nav)) closeMenu(false);
         };
+        refs.onRowMenuClick = function (event) {
+            var target = event.target;
+            if (!target || !target.closest) return;
+            if (!target.closest('#filesMainContent .file-row > .menu-small')) return;
+            closeVersionHistory();
+        };
         refs.onKeydown = function (event) {
             if (!state.menuOpen) return;
             if (event.key === 'Escape' || event.key === 'Esc' || event.keyCode === 27) {
@@ -257,6 +283,7 @@
         if (refs.closeButton) refs.closeButton.addEventListener('click', refs.onCloseClick);
         if (refs.backdrop) refs.backdrop.addEventListener('click', refs.onBackdropClick);
         if (refs.nav) refs.nav.addEventListener('click', refs.onNavClick, true);
+        document.addEventListener('click', refs.onRowMenuClick, true);
         document.addEventListener('keydown', refs.onKeydown, true);
         setProfileKeyboard(refs, true);
     }
@@ -267,6 +294,7 @@
         if (refs.closeButton) refs.closeButton.removeEventListener('click', refs.onCloseClick);
         if (refs.backdrop) refs.backdrop.removeEventListener('click', refs.onBackdropClick);
         if (refs.nav) refs.nav.removeEventListener('click', refs.onNavClick, true);
+        if (refs.onRowMenuClick) document.removeEventListener('click', refs.onRowMenuClick, true);
         if (refs.onKeydown) document.removeEventListener('keydown', refs.onKeydown, true);
         setProfileKeyboard(refs, false);
     }
